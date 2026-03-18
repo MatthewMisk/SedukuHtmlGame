@@ -21,7 +21,8 @@
                     <option value="medium">Medium</option>
                     <option value="hard">Hard</option>
                 </select>
-                <button type="button" class="sudoku-btn sudoku-theme-toggle">Toggle Theme</button>
+                <button type="button" class="sudoku-btn sudoku-theme-toggle">Theme</button>
+                <button type="button" class="sudoku-btn sudoku-settings-btn" aria-label="Settings">⚙️</button>
             </div>
         </header>
         
@@ -31,6 +32,8 @@
         
         <section class="sudoku-input-section" aria-label="Game Controls">
             <div class="sudoku-actions">
+                <button type="button" class="sudoku-btn sudoku-action-btn sudoku-undo-btn" aria-label="Undo">↶</button>
+                <button type="button" class="sudoku-btn sudoku-action-btn sudoku-redo-btn" aria-label="Redo">↷</button>
                 <button type="button" class="sudoku-btn sudoku-action-btn sudoku-hint-btn">Hint</button>
                 <button type="button" class="sudoku-btn sudoku-action-btn sudoku-eraser-btn">Eraser</button>
                 <button type="button" class="sudoku-btn sudoku-action-btn sudoku-notes-btn">Notes: Off</button>
@@ -48,6 +51,26 @@
             <button type="button" class="sudoku-btn sudoku-restart-btn">Play Again</button>
         </div>
     </div>
+
+    <div class="sudoku-modal sudoku-settings-modal sudoku-hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="sudoku-modal-content">
+            <h2 id="settings-title" class="sudoku-modal-title">Settings</h2>
+            <div class="sudoku-setting-row">
+                <label for="setting-volume">Volume: <span id="vol-val">50%</span></label>
+                <input type="range" id="setting-volume" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <div class="sudoku-setting-row">
+                <label for="setting-font">Font Size: <span id="font-val">1x</span></label>
+                <input type="range" id="setting-font" min="0.8" max="1.5" step="0.1" value="1">
+            </div>
+            <div class="sudoku-setting-row">
+                <label><input type="checkbox" id="setting-timer" checked> Show Timer</label>
+            </div>
+            <button type="button" class="sudoku-btn sudoku-close-settings-btn">Resume Game</button>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
 
     <script src="script.js"></script>
 </body>
